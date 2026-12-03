@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Punto Once · Polos tejidas en Montevideo</title>
-<meta name="description" content="Polos de punto inspiradas en camisetas retro y sandalias de verano. Envío en el día en Montevideo y al interior por DAC. Pagás con tarjeta, Mercado Pago, transferencia o efectivo al recibir.">
+<meta name="description" content="Polos de punto inspiradas en camisetas retro, conjuntos, jeans y sandalias de verano. Envío en el día en Montevideo y al interior por DAC. Pagás con tarjeta, Mercado Pago, transferencia o efectivo al recibir.">
 <meta name="theme-color" content="#f5f4f0">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d3c280de-51c1-4c5b-b1c0-4e88650dc988"></script>
 <!-- Píxel de Meta (mide visitas y toques a WhatsApp que vienen de los anuncios) -->
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Polos tejidas Punto Once: Brasil, Jamaica y Alemania">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Punto Once","description":"Polos de punto inspiradas en camisetas retro y sandalias de verano. Envío en el día en Montevideo y al interior por DAC. Pagás con tarjeta, Mercado Pago, transferencia o efectivo al recibir.","url":"https://puntoonce.shop/","image":"https://puntoonce.shop/og.jpg","logo":"https://puntoonce.shop/apple-touch-icon.png","telephone":"+59896052412","address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"areaServed":{"@type":"Country","name":"Uruguay"},"currenciesAccepted":"UYU","paymentAccepted":"Tarjetas de crédito y débito, Mercado Pago, transferencia, efectivo"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Punto Once","description":"Polos de punto inspiradas en camisetas retro, conjuntos, jeans y sandalias de verano. Envío en el día en Montevideo y al interior por DAC. Pagás con tarjeta, Mercado Pago, transferencia o efectivo al recibir.","url":"https://puntoonce.shop/","image":"https://puntoonce.shop/og.jpg","logo":"https://puntoonce.shop/apple-touch-icon.png","telephone":"+59896052412","address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"areaServed":{"@type":"Country","name":"Uruguay"},"currenciesAccepted":"UYU","paymentAccepted":"Tarjetas de crédito y débito, Mercado Pago, transferencia, efectivo"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -202,6 +202,10 @@ footer b{color:var(--ink);letter-spacing:.24em;font-family:"Inter Tight",sans-se
 @media(min-width:760px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pm.wide{grid-column:1/-1}}
 @media(min-width:760px){.combo{grid-template-columns:auto minmax(0,1fr) 240px;padding:20px 26px}.combo .btn{grid-column:auto}}
 /* sandalias */
+.newin+.newin{margin-top:10px}
+@media(min-width:760px){#rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rof{position:absolute;top:10px;left:10px;z-index:1}
+#rgrid .prod small.pr{flex-wrap:nowrap}
 .newin{margin-top:16px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 12px 10px 10px}
 .newin img{width:72px;height:72px;border-radius:16px;object-fit:cover;display:block}
 .newin h3{font-size:18px;font-weight:700;margin-top:2px}
@@ -528,6 +532,7 @@ footer .copy-r{flex-basis:100%;font-size:12px;opacity:.8}
       <div class="pm"><svg class="i"><use href="#bank"/></svg><div><b>Transferencia</b><span>En el momento, y te confirmamos al toque.</span></div></div>
     </div></div>
 
+  <a class="card newin" href="#ropa"><img src="img/ropa/mrk-2.webp" alt=""><div><span class="tag">NUEVO</span><h3>Conjuntos y jeans</h3><p id="newinR">3 modelos nuevos</p></div><span class="dark" aria-hidden="true"><svg class="i"><use href="#next"/></svg></span></a>
   <a class="card newin" href="#sandalias"><img src="img/sand/ipanema-1.webp" alt=""><div><span class="tag">NUEVO</span><h3>Sandalias de verano</h3><p id="newinP">4 modelos · talles del 40 al 45</p></div><span class="dark" aria-hidden="true"><svg class="i"><use href="#next"/></svg></span></a>
 
   <article class="card hot" id="hot"></article>
@@ -542,6 +547,9 @@ footer .copy-r{flex-basis:100%;font-size:12px;opacity:.8}
 
   <div class="head" id="coleccion"><h2>Colección</h2><span class="tag">6 MODELOS</span></div>
   <div class="grid" id="grid"></div>
+
+  <div class="head" id="ropa"><h2>Conjuntos y jeans</h2><span class="tag">NUEVO</span></div>
+  <div class="grid sgrid" id="rgrid"></div>
 
   <div class="head" id="sandalias"><h2>Sandalias</h2><span class="tag">NUEVO · TALLES 40 AL 45</span></div>
   <div class="card sban"><img src="img/sand/banner.webp" alt="Sandalias Ipanema en verde, suela y negro" loading="lazy"><div class="txt"><span class="tag">VERANO</span><h3>Hechas para estar siempre relajado</h3><p>Inspiradas en el mar, para usarlas donde quieras. Cuatro modelos, talles del 40 al 45.</p></div></div>
@@ -565,13 +573,13 @@ footer .copy-r{flex-basis:100%;font-size:12px;opacity:.8}
     <details><summary>¿Cómo pago?</summary><p>Como prefieras: tarjeta de crédito o débito (aceptamos todas las que se usan en Uruguay: Visa, Mastercard, OCA, American Express, Diners, Cabal, Creditel, Líder, Passcard, Anda, Club del Este y más), Mercado Pago (te mandamos el link o el QR), transferencia en el momento o efectivo. En Montevideo podés pagarle en efectivo al cadete cuando te llega. Lo elegís en tu pedido y lo coordinamos por WhatsApp.</p></details>
     <details><summary>¿Cómo funciona el combo 2 por $3.500?</summary><p>Llevando 2 polos, de cualquier modelo y talle, pagás $3.500 en total y el envío es gratis: en Montevideo te las llevamos sin costo y al interior el despacho por DAC o tu agencia también es gratis. Si llevás 4, son 2 combos.</p></details>
     <details><summary>¿Puedo devolver lo que compré?</summary><p>Sí. Tenés <b>10 días corridos</b> desde que recibís tu pedido para arrepentirte de la compra, sin dar explicaciones y sin crear ninguna cuenta. Tocá el <a href="#" data-arr>Botón de arrepentimiento</a> o escribinos por WhatsApp. Nos devolvés lo que compraste como te llegó, el envío de vuelta corre por tu cuenta y te devolvemos la plata por el mismo medio con que pagaste. Si la prenda llegó con una falla, escribinos y lo solucionamos.</p></details>
-    <details><summary>¿Dónde están?</summary><p>Somos Punto Once, una tienda de polos tejidas y sandalias de Montevideo, Uruguay. Vendemos por WhatsApp y enviamos a todo el país.</p></details>
+    <details><summary>¿Dónde están?</summary><p>Somos Punto Once, una tienda de polos tejidas, conjuntos, jeans y sandalias de Montevideo, Uruguay. Vendemos por WhatsApp y enviamos a todo el país.</p></details>
     <details><summary>¿Tengo que crear una cuenta?</summary><p>No. Comprás directo por WhatsApp. El registro es opcional y solo sirve para tu 10% de bienvenida.</p></details>
   </div>
 </div>
 </main>
 
-<footer><b>PUNTO ONCE</b><span>Polos tejidas y sandalias · Montevideo, Uruguay</span><span>Envío en el día en Montevideo · Interior por DAC o tu agencia</span><span>Pagás con todas las tarjetas, Mercado Pago, transferencia o efectivo al cadete</span><span class="sfoot"><svg class="i"><use href="#shield"/></svg>Pago seguro</span><span id="numtxt">Atención por WhatsApp</span><button type="button" class="arr-f" data-arr>Botón de arrepentimiento</button><span class="copy-r">Esta web usa el píxel de Meta para medir los anuncios</span><span class="copy-r">© 2026 Punto Once · Montevideo, Uruguay</span></footer>
+<footer><b>PUNTO ONCE</b><span>Polos tejidas, conjuntos, jeans y sandalias · Montevideo, Uruguay</span><span>Envío en el día en Montevideo · Interior por DAC o tu agencia</span><span>Pagás con todas las tarjetas, Mercado Pago, transferencia o efectivo al cadete</span><span class="sfoot"><svg class="i"><use href="#shield"/></svg>Pago seguro</span><span id="numtxt">Atención por WhatsApp</span><button type="button" class="arr-f" data-arr>Botón de arrepentimiento</button><span class="copy-r">Esta web usa el píxel de Meta para medir los anuncios</span><span class="copy-r">© 2026 Punto Once · Montevideo, Uruguay</span></footer>
 
 <nav class="tabs" aria-label="Navegación">
   <a class="on" href="#top"><svg class="i"><use href="#home"/></svg>Inicio</a>
@@ -584,7 +592,7 @@ footer .copy-r{flex-basis:100%;font-size:12px;opacity:.8}
 
 <div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="panel"><button class="x" type="button" data-close aria-label="Cerrar">×</button><h2>Menú</h2>
-    <div class="links"><a href="#coleccion" data-close>Colección <span>›</span></a><a href="#sandalias" data-close>Sandalias <span>›</span></a><a href="#preguntas" data-close>Preguntas frecuentes <span>›</span></a><button type="button" data-reg>Mi 10% de bienvenida <span>›</span></button><button type="button" data-bag>Mi pedido <span>›</span></button><button type="button" data-wa>Escribinos por WhatsApp <span>›</span></button><button type="button" data-arr>Botón de arrepentimiento <span>›</span></button></div>
+    <div class="links"><a href="#coleccion" data-close>Colección <span>›</span></a><a href="#ropa" data-close>Conjuntos y jeans <span>›</span></a><a href="#sandalias" data-close>Sandalias <span>›</span></a><a href="#preguntas" data-close>Preguntas frecuentes <span>›</span></a><button type="button" data-reg>Mi 10% de bienvenida <span>›</span></button><button type="button" data-bag>Mi pedido <span>›</span></button><button type="button" data-wa>Escribinos por WhatsApp <span>›</span></button><button type="button" data-arr>Botón de arrepentimiento <span>›</span></button></div>
   </div>
 </div>
 
@@ -622,6 +630,18 @@ footer .copy-r{flex-basis:100%;font-size:12px;opacity:.8}
     <span class="lab">Tu mensaje</span><div class="opts" id="sandOpts" role="radiogroup" aria-label="Mensajes listos"></div>
     <div class="bubble" id="sandPrev"></div>
     <div class="stick"><p class="safe ss"><svg class="i"><use href="#shield"/></svg><b>Pago seguro</b><span>· En Montevideo pagás al recibir</span></p><a class="btn wa" id="sandGo" href="#"><svg><use href="#wa"/></svg>Abrir WhatsApp y enviar</a><button class="btn ghost" type="button" id="sandAdd"><svg class="i"><use href="#plus"/></svg>Sumar al pedido</button><p class="fine">Talles del 40 al 45 · Envío en el día a todo Montevideo · Al interior despachamos en el día por DAC o la agencia que prefieras.</p></div>
+  </div>
+</div>
+
+<div class="sheet" id="ropaSheet" role="dialog" aria-modal="true" aria-labelledby="ropaT">
+  <div class="panel">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <div><span class="tag" id="ropaK"></span><h2 id="ropaT"></h2><div class="pr" id="ropaP" style="margin-top:6px"></div></div>
+    <div class="gal" id="ropaGal"></div>
+    <span class="lab">Tu talle</span><div class="chips" id="ropaSz"></div>
+    <span class="lab">Tu mensaje</span><div class="opts" id="ropaOpts" role="radiogroup" aria-label="Mensajes listos"></div>
+    <div class="bubble" id="ropaPrev"></div>
+    <div class="stick"><p class="safe ss"><svg class="i"><use href="#shield"/></svg><b>Pago seguro</b><span>· En Montevideo pagás al recibir</span></p><a class="btn wa" id="ropaGo" href="#"><svg><use href="#wa"/></svg>Abrir WhatsApp y enviar</a><button class="btn ghost" type="button" id="ropaAdd"><svg class="i"><use href="#plus"/></svg>Sumar al pedido</button><p class="fine" id="ropaFine"></p></div>
   </div>
 </div>
 
@@ -739,17 +759,19 @@ $('#msgAdd').addEventListener('click',()=>{addToBag(msgP,size);closeSheets()});
 
 /* ---------- pedido ---------- */
 const isS = it => it.t === 's', sById = id => SAND.find(x => x.id === id);
-/* Combo 2 por $3.500 solo cuenta polos; las sandalias suman su precio aparte */
-function bagCalc(){const np=bag.filter(it=>!isS(it)).length,ss=bag.filter(isS).map(it=>sById(it.id)).filter(Boolean),
+const isR = it => it.t === 'r', rById = id => ROPA.find(x => x.id === id);
+/* Combo 2 por $3.500 solo cuenta polos; sandalias, conjuntos y jeans suman su precio aparte */
+function bagCalc(){const np=bag.filter(it=>!isS(it)&&!isR(it)).length,ss=[...bag.filter(isS).map(it=>sById(it.id)),...bag.filter(isR).map(it=>rById(it.id))].filter(Boolean),
   sTot=ss.reduce((a,s)=>a+(s.price||0),0),sWas=ss.reduce((a,s)=>a+(s.was||s.price||0),0);
   return {np,ns:ss.length,tot:totalFor(np)+sTot,save:(REG*np-totalFor(np))+(sWas-sTot)}}
 function renderBagCount(){const n=bag.length;$$('[data-count]').forEach(b=>b.textContent=n||'')}
 function addToBag(p,s=''){bag.push({id:p.id,size:s&&s!=='No sé'?s:''});store.set('tfc_bag',bag);renderBagCount();
-  const np=bag.filter(it=>!isS(it)).length;
+  const np=bag.filter(it=>!isS(it)&&!isR(it)).length;
   toast(np%2?`${p.name} sumada. Sumá otra y llevás 2 por ${money(PAIR)} con envío gratis`:`Combo armado: 2 por ${money(PAIR)} con envío gratis`)}
 let pay=store.get('tfc_pay')||'';if(!PAYS.includes(pay))pay='';
 function bagMsg(){const {np,tot}=bagCalc(),lines=bag.map(it=>{const z=it.size?'talle '+it.size:'talle a definir';
     if(isS(it)){const s=sById(it.id);return `• Sandalia ${s.name} ${it.c.toLowerCase()} – ${z} – ${money(s.price)}`}
+    if(isR(it)){const r=rById(it.id);return `• ${r.name} – ${z} – ${money(r.price)}`}
     return `• Polo ${P.find(x=>x.id===it.id).name} – ${z}`});
   const deal=np>=2?`${Math.floor(np/2)>1?Math.floor(np/2)+' combos':'Combo'} 2 polos por ${money(PAIR)}${np%2?` + 1 polo a ${money(price())}`:''} · envío gratis`:np===1?`1 polo a ${money(price())}`:'';
   return `Hola Punto Once! Quiero hacer este pedido:\n${lines.join('\n')}${deal?'\n'+deal:''}\nTotal: ${money(tot)}${pay?`\nPago: ${pay}`:''}\n¿Coordinamos la entrega?${codeLine()}`}
@@ -757,10 +779,12 @@ function renderBag(){
   $('#bagList').innerHTML=bag.length?bag.map((it,i)=>{
     if(isS(it)){const s=sById(it.id);
       return `<div class="bi"><span class="tile st"><img src="${sColPic(it)}" alt=""></span><b>${esc(s.name)}<small>${esc(it.c)} · ${money(s.price)}</small></b><select data-i="${i}" aria-label="Talle de ${esc(s.name)}"><option value="">Talle</option>${SSZ.slice(0,6).map(z=>`<option${z===it.size?' selected':''}>${z}</option>`).join('')}</select><button class="rm" type="button" data-rm="${i}" aria-label="Quitar">×</button></div>`}
+    if(isR(it)){const r=rById(it.id);
+      return `<div class="bi"><span class="tile st"><img src="${rPic(r)}" alt=""></span><b>${esc(r.name)}<small>${esc(r.kind)} · ${money(r.price)}</small></b><select data-i="${i}" aria-label="Talle de ${esc(r.name)}"><option value="">Talle</option>${r.sizes.map(z=>`<option${z===it.size?' selected':''}>${z}</option>`).join('')}</select><button class="rm" type="button" data-rm="${i}" aria-label="Quitar">×</button></div>`}
     const p=P.find(x=>x.id===it.id);
     return `<div class="bi">${tile(p)}<b>${esc(p.name)}</b><select data-i="${i}" aria-label="Talle de ${esc(p.name)}"><option value="">Talle</option>${SIZES.slice(0,5).map(s=>`<option${s===it.size?' selected':''}>${s}</option>`).join('')}</select><button class="rm" type="button" data-rm="${i}" aria-label="Quitar">×</button></div>`}).join('')
-    :`<p class="empty">Tu pedido está vacío. Sumá polos o sandalias con el botón +.</p>`;
-  const n=bag.length,{np,ns,tot,save}=bagCalc(),what=!ns?(n>1?'polos':'polo'):!np?(n>1?'sandalias':'sandalia'):'productos';
+    :`<p class="empty">Tu pedido está vacío. Sumá polos, conjuntos, jeans o sandalias con el botón +.</p>`;
+  const n=bag.length,{np,ns,tot,save}=bagCalc(),nS=bag.filter(isS).length,what=!ns?(n>1?'polos':'polo'):!np&&nS===n?(n>1?'sandalias':'sandalia'):(n>1?'productos':'producto');
   $('#bagTot').innerHTML=n?`<span>Total (${n} ${what})<small${np>=2?'':' class="m"'}>${np>=2?'Combo aplicado · envío gratis':'Envío a coordinar'}</small>${save>0?`<small>Ahorrás ${money(save)}</small>`:''}</span><b>${money(tot)}</b>`:'';
   $('#bagNudge').innerHTML=np%2?`<div class="nudge">Sumá 1 polo más y te quedan las 2 a ${money(PAIR)} con envío gratis.<button type="button" data-more>Elegir otra polo</button></div>`:'';
   $('#payLab').style.display=$('#payChips').style.display=n?'':'none';
@@ -804,11 +828,13 @@ $('#menuBtn').addEventListener('click',()=>openSheet('#menuSheet'));
 /* contador de visitas y toques a WhatsApp (Umami) + eventos para el píxel de Meta */
 const FB={'WhatsApp':'Contact','Sumar al pedido':'AddToCart'};
 const T=(n,d)=>{try{if(window.umami)umami.track(n,d)}catch(e){}try{if(window.fbq&&FB[n])fbq('track',FB[n],{content_name:(d&&d.producto)||n,content_category:(d&&d.desde)||''})}catch(e){}};
-const bagNames=()=>bag.map(it=>isS(it)?'Sandalia '+((sById(it.id)||{}).name||''):'Polo '+((P.find(x=>x.id===it.id)||{}).name||'')).join(', ');
+const bagNames=()=>bag.map(it=>isR(it)?((rById(it.id)||{}).name||''):isS(it)?'Sandalia '+((sById(it.id)||{}).name||''):'Polo '+((P.find(x=>x.id===it.id)||{}).name||'')).join(', ');
 document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#msgGo'))T('WhatsApp',{producto:msgP?'Polo '+msgP.name:'Consulta general',desde:'Mensaje'});
   else if(t.closest('#bagGo'))T('WhatsApp',{producto:bagNames(),desde:'Pedido',prendas:bag.length});
   else if(t.closest('#sandGo'))T('WhatsApp',{producto:'Sandalia '+sCur.name,desde:'Mensaje'});
+  else if(t.closest('#ropaGo'))T('WhatsApp',{producto:rCur.name,desde:'Mensaje'});
+  else if(t.closest('#ropaAdd'))T('Sumar al pedido',{producto:rCur.name});
   else if(t.closest('#regGo'))T('WhatsApp',{producto:'Registro 10%',desde:'Registro'});
   else if(t.closest('#msgAdd')&&msgP)T('Sumar al pedido',{producto:'Polo '+msgP.name});
   else if(t.closest('#sandAdd'))T('Sumar al pedido',{producto:'Sandalia '+sCur.name});
@@ -866,7 +892,7 @@ const sPic = (s,k=1) => `img/sand/${s.id}-${k}.webp`;
 const sPrice = s => s.price ? `<span class="now">${money(s.price)}</span>${s.was>s.price?`<span class="was">${money(s.was)}</span><span class="off">−${Math.floor((1-s.price/s.was)*100)}%</span>`:''}` : `<span class="ask">Consultá el precio</span>`;
 const sColPic = it => {const s=sById(it.id),c=s.colors.find(x=>x[0]===it.c);return sPic(s,(c?c[2]:0)+1)};
 function addSand(s,c,z){bag.push({t:'s',id:s.id,c,size:z&&z!=='No sé'?z:''});store.set('tfc_bag',bag);renderBagCount();toast(`Sandalia ${s.name} sumada al pedido`)}
-bag = bag.filter(it => isS(it) ? sById(it.id) : P.find(x=>x.id===it.id)); store.set('tfc_bag',bag); renderBagCount();
+bag = bag.filter(it => isR(it) || (isS(it) ? sById(it.id) : P.find(x=>x.id===it.id))); store.set('tfc_bag',bag); renderBagCount();
 {const m=Math.min(...SAND.filter(s=>s.price).map(s=>s.price));$('#newinP').textContent=(isFinite(m)?`Desde ${money(m)} · `:'4 modelos · ')+'talles del 40 al 45'}
 let ssize = store.get('tfc_ssize') || '', sCur = null, sCol = 0, sSel = 0;
 function sandMsgs(s){
@@ -898,6 +924,50 @@ $('#sandOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(
 $('#sandAdd').addEventListener('click',()=>{addSand(sCur,sCur.colors[sCol][0],ssize);closeSheets()});
 $('#sgrid').innerHTML=SAND.map((s,i)=>`<article class="card prod sprod"><button type="button" class="ph2" data-s="${i}" aria-label="Ver sandalia ${s.name}"><img src="${sPic(s)}" alt="Sandalia ${s.name}" loading="lazy"></button><div class="meta"><div><h3>${s.name}</h3><small>${s.kind}</small></div><button class="dark" type="button" data-s="${i}" aria-label="Pedir sandalia ${s.name}"><svg class="i"><use href="#arrow"/></svg></button></div><div class="sx"><span class="sw">${s.colors.map(([n,h])=>`<i style="background:${h}" title="${n}"></i>`).join('')}</span><span class="pr">${sPrice(s)}</span></div></article>`).join('');
 $('#sgrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)openSand(+b.dataset.s)});
+
+/* ---------- conjuntos y jeans ---------- */
+/* price: precio de venta al público en pesos. Si es null, la web muestra "Consultá el precio" y el mensaje lo pregunta.
+   was: precio anterior que se muestra tachado (opcional). sizes: talles que se pueden elegir. */
+const ROPA = [
+  {id:'estrella', name:'Jean Estrella', kind:'Jean baggy',     color:'Azul lavado',    hex:'#7d9bb3', price:1590, was:2750, n:4, sizes:['38','40','42','44','46']},
+  {id:'mrk',      name:'Conjunto MRK',  kind:'Remera + short', color:'Negro y blanco', hex:'#151515', price:1990, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
+  {id:'air',      name:'Conjunto Air',  kind:'Remera + short', color:'Negro',          hex:'#151515', price:2200, was:3300, n:3, sizes:['S','M','L','XL','XXL']}
+];
+const rPic = (r,k=1) => `img/ropa/${r.id}-${k}.webp`;
+bag = bag.filter(it => !isR(it) || rById(it.id)); store.set('tfc_bag',bag); renderBagCount();
+{const m=Math.min(...ROPA.filter(r=>r.price).map(r=>r.price));$('#newinR').textContent=(isFinite(m)?`Desde ${money(m)} · `:'')+`${ROPA.length} modelos nuevos`}
+let rsz = store.get('tfc_rsz') || {}, rCur = null, rSel = 0;
+const rSize = () => rsz[rCur.id] || '';
+function ropaMsgs(r){
+  const z = rSize(), t = z && z!=='No sé' ? ` en talle ${z}` : '', dunno = z==='No sé' ? ' No sé bien qué talle me va, ¿me ayudás?' : '', pr = r.price ? ` a ${money(r.price)}` : '';
+  const L = [
+    ['Quiero comprarlo', `Hola Punto Once! Quiero el ${r.name}${t}${pr}. ${r.price ? '¿Cómo hago para pagarlo y recibirlo?' : '¿Qué precio tiene y cómo hago para recibirlo?'}${dunno}`],
+    ...(r.price ? [] : [['¿Qué precio tiene?', `Hola Punto Once! ¿Qué precio tiene el ${r.name}?`]]),
+    ['Talles disponibles', `Hola Punto Once! ¿Qué talles te quedan del ${r.name}?`],
+    ['Envío hoy en Montevideo', `Hola Punto Once! Quiero el ${r.name}${t}. Estoy en Montevideo, ¿me lo mandás hoy? ¿Cuánto sale el envío a mi barrio?`],
+    ['Envío al interior', `Hola Punto Once! Quiero el ${r.name}${t}. Estoy en el interior, ¿me lo despachás hoy por DAC? ¿Cuánto sale?`],
+    ['Ayuda con el talle', `Hola Punto Once! Me gusta el ${r.name} pero no sé qué talle elegir. Mido ___ cm y peso ___ kg, ¿cuál me va?`],
+    ['Más fotos o video', `Hola Punto Once! ¿Me mandás más fotos o un video del ${r.name} puesto?`]
+  ];
+  return L.map(([k,m])=>({k, m: m + codeLine()}));
+}
+function renderRopa(){const r=rCur,L=ropaMsgs(r),z=rSize();if(rSel>=L.length)rSel=0;
+  $('#ropaSz').innerHTML=[...r.sizes,'No sé'].map(x=>`<button type="button" class="chip" data-z="${x}" aria-pressed="${x===z}">${x}</button>`).join('');
+  $('#ropaOpts').innerHTML=L.map((o,i)=>`<button type="button" class="opt" role="radio" aria-checked="${i===rSel}" data-i="${i}">${o.k}</button>`).join('');
+  $('#ropaPrev').textContent=L[rSel].m;$('#ropaGo').href=waUrl(L[rSel].m)}
+function openRopa(i){rCur=ROPA[i];rSel=0;
+  $('#ropaK').textContent=`${rCur.kind.toUpperCase()} · ${rCur.color.toUpperCase()}`;$('#ropaT').textContent=rCur.name;$('#ropaP').innerHTML=sPrice(rCur);
+  $('#ropaGal').innerHTML=Array.from({length:rCur.n},(_,k)=>`<img src="${rPic(rCur,k+1)}" alt="${esc(rCur.name)}, foto ${k+1}" loading="lazy">`).join('');
+  $('#ropaAdd').style.display=rCur.price?'flex':'none';
+  $('#ropaFine').textContent=`Talles ${rCur.sizes[0]} al ${rCur.sizes[rCur.sizes.length-1]} · Envío en el día a todo Montevideo · Al interior despachamos en el día por DAC o la agencia que prefieras.`;
+  renderRopa();openSheet('#ropaSheet');$('#ropaGal').scrollLeft=0}
+$('#ropaSz').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;rsz[rCur.id]=rSize()===b.dataset.z?'':b.dataset.z;store.set('tfc_rsz',rsz);renderRopa()});
+$('#ropaOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b){rSel=+b.dataset.i;renderRopa()}});
+$('#ropaAdd').addEventListener('click',()=>{const z=rSize();bag.push({t:'r',id:rCur.id,size:z&&z!=='No sé'?z:''});store.set('tfc_bag',bag);renderBagCount();toast(`${rCur.name} sumado al pedido`);closeSheets()});
+const rOff = r => r.price && r.was > r.price ? `<span class="off rof">−${Math.floor((1-r.price/r.was)*100)}%</span>` : '';
+const rPr = r => r.price ? `<span class="now">${money(r.price)}</span>${r.was>r.price?`<span class="was">${money(r.was)}</span>`:''}` : `<span class="ask">Consultá el precio</span>`;
+$('#rgrid').innerHTML=ROPA.map((r,i)=>`<article class="card prod sprod"><button type="button" class="ph2" data-r="${i}" aria-label="Ver ${r.name}">${rOff(r)}<img src="${rPic(r)}" alt="${r.name}" loading="lazy"></button><div class="meta"><div><h3>${r.name}</h3><small class="pr">${rPr(r)}</small></div><button class="dark" type="button" data-r="${i}" aria-label="Pedir ${r.name}"><svg class="i"><use href="#arrow"/></svg></button></div></article>`).join('');
+$('#rgrid').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)openRopa(+b.dataset.r)});
 
 /* ---------- precios y cuenta regresiva ---------- */
 const pad=n=>String(n).padStart(2,'0');
