@@ -702,12 +702,12 @@ const PAIR = 3500, PAYS = ['Tarjeta de crédito o débito','Mercado Pago','Efect
 const totalFor = n => Math.floor(n / 2) * PAIR + (n % 2) * price();
 const priceHTML = () => promo() ? `<span class="now">${money(SALE)}</span><span class="was">${money(REG)}</span><span class="off">−${PCT}%</span>` : `<span class="now">${money(REG)}</span>`;
 const P = [
-  {id:'jamaica',  name:'Jamaica',      a1:'#c9a227',a2:'#1f8a62',desc:'Negra con franjas amarillas y verdes, escudo bordado.'},
-  {id:'brasil',   name:'Brasil 9',     a1:'#d9ac21',a2:'#0f7a52',desc:'Amarilla con paneles verdes y el 9 tejido.'},
-  {id:'alemania', name:'Alemania 20',  a1:'#d06a1c',a2:'#e2b23a',desc:'Crudo con la onda negra, roja y amarilla.'},
-  {id:'milano',   name:'Milano',       a1:'#4fb3cf',a2:'#1e3a6b',desc:'Rayas celeste y azul noche, letras bordadas.'},
-  {id:'ondas',    name:'Ondas',        a1:'#5b93d6',a2:'#c8303f',desc:'Zigzag celeste y azul marino, vivo rojo en el cuello.'},
-  {id:'argentina',name:'Argentina 10', a1:'#5f9ad6',a2:'#d9dee4',desc:'Celeste con rombos al costado y el 10.'}
+  {id:'jamaica',back:1,  name:'Jamaica',      a1:'#c9a227',a2:'#1f8a62',desc:'Negra con franjas amarillas y verdes, escudo bordado.'},
+  {id:'brasil',back:1,   name:'Brasil 9',     a1:'#d9ac21',a2:'#0f7a52',desc:'Amarilla con paneles verdes y el 9 tejido.'},
+  {id:'alemania',back:1, name:'Alemania 20',  a1:'#d06a1c',a2:'#e2b23a',desc:'Crudo con la onda negra, roja y amarilla.'},
+  {id:'milano',back:1,   name:'Milano',       a1:'#4fb3cf',a2:'#1e3a6b',desc:'Rayas celeste y azul noche, letras bordadas.'},
+  {id:'ondas',back:1,    name:'Ondas',        a1:'#5b93d6',a2:'#c8303f',desc:'Zigzag celeste y azul marino, vivo rojo en el cuello.'},
+  {id:'argentina',back:1,name:'Argentina 10', a1:'#5f9ad6',a2:'#d9dee4',desc:'Celeste con rombos al costado y el 10.'}
 ];
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const pic = p => p.spin ? `img/${p.id}/00.webp` : `img/${p.id}.webp`;
@@ -1016,36 +1016,40 @@ const layout=()=>{const a=stage.clientWidth/stage.clientHeight;return a>1.1?{F:.
 function depthOf(img){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);
   const d=x.getImageData(0,0,c.width,c.height).data,out=new Float32Array(c.width*c.height);for(let i=0;i<out.length;i++)out[i]=d[i*4]/255;return{dw:c.width,dh:c.height,dep:out}}
 function flatDepth(aspect){const dw=64,dh=Math.round(64/aspect),dep=new Float32Array(dw*dh);for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){const x=(i/(dw-1)-.5)*2;dep[j*dw+i]=Math.sqrt(Math.max(0,1-x*x))*.8+.01}return{dw,dh,dep}}
-function buildMesh(D,aspect){const{dw,dh,dep}=D,n=dw*dh,Z=.13,pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);
+function buildMesh(D,aspect,bk){const{dw,dh,dep}=D,n=dw*dh,Z=.13,pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);
   const dx=aspect/(dw-1),dy=1/(dh-1),z=(i,j)=>dep[Math.min(dh-1,Math.max(0,j))*dw+Math.min(dw-1,Math.max(0,i))]*Z;
-  for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){const k=j*dw+i,u=i/(dw-1),v=j/(dh-1);pos[k*3]=(u-.5)*aspect;pos[k*3+1]=.5-v;pos[k*3+2]=z(i,j);uv[k*2]=u;uv[k*2+1]=v;
-    const gx=(z(i+1,j)-z(i-1,j))/(2*dx),gy=-(z(i,j+1)-z(i,j-1))/(2*dy),l=Math.hypot(gx,gy,1);nor[k*3]=-gx/l;nor[k*3+1]=-gy/l;nor[k*3+2]=1/l}
-  const idx=[];for(let j=0;j<dh-1;j++)for(let i=0;i<dw-1;i++){const a=j*dw+i,b=a+1,c=a+dw,d=c+1;if(Math.max(dep[a],dep[b],dep[c],dep[d])>.002)idx.push(a,c,b,b,c,d)}
+  for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){const k=j*dw+i,u=i/(dw-1),v=j/(dh-1);pos[k*3]=(u-.5)*aspect;pos[k*3+1]=.5-v;pos[k*3+2]=bk?-z(i,j):z(i,j);uv[k*2]=bk?1-u:u;uv[k*2+1]=v;
+    const gx=(z(i+1,j)-z(i-1,j))/(2*dx),gy=-(z(i,j+1)-z(i,j-1))/(2*dy),l=Math.hypot(gx,gy,1);nor[k*3]=-gx/l;nor[k*3+1]=-gy/l;nor[k*3+2]=(bk?-1:1)/l}
+  const idx=[];for(let j=0;j<dh-1;j++)for(let i=0;i<dw-1;i++){const a=j*dw+i,b=a+1,c=a+dw,d=c+1;if(Math.max(dep[a],dep[b],dep[c],dep[d])>.002){if(bk)idx.push(a,b,c,b,d,c);else idx.push(a,c,b,b,c,d)}}
   const buf=(data,tgt=gl.ARRAY_BUFFER)=>{const B=gl.createBuffer();gl.bindBuffer(tgt,B);gl.bufferData(tgt,data,gl.STATIC_DRAW);return B};
   return{p:buf(pos),n:buf(nor),u:buf(uv),i:buf(new Uint16Array(idx),gl.ELEMENT_ARRAY_BUFFER),count:idx.length,aspect}}
 const meshes={};
-async function prepare(i){const p=P[i];if(meshes[p.id])return meshes[p.id];
-  const[img,dimg]=await Promise.all([loadImg('img/'+p.id+'.webp'),loadImg('img/'+p.id+'_depth.png').catch(()=>null)]);
-  if(!GLok)return meshes[p.id]={img};
-  const asp=img.width/img.height;let D;try{D=dimg?depthOf(dimg):flatDepth(asp)}catch(e){D=flatDepth(asp)}
-  const max=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)),pot=n=>Math.min(max,2**Math.ceil(Math.log2(n)));
+function mkTex(img){const max=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)),pot=n=>Math.min(max,2**Math.ceil(Math.log2(n)));
   const c=document.createElement('canvas');c.width=pot(img.width);c.height=pot(img.height);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);
   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  return meshes[p.id]={img,tex:t,mesh:buildMesh(D,asp)}}
+  if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return t}
+/* frente + espalda: la espalda es una segunda cara detrás, con la misma silueta, así la polo gira 360° */
+async function prepare(i){const p=P[i];if(meshes[p.id])return meshes[p.id];
+  const[img,dimg,bimg]=await Promise.all([loadImg('img/'+p.id+'.webp'),loadImg('img/'+p.id+'_depth.png').catch(()=>null),p.back?loadImg('img/'+p.id+'_back.webp').catch(()=>null):null]);
+  if(!GLok)return meshes[p.id]={img,bimg};
+  const asp=img.width/img.height;let D;try{D=dimg?depthOf(dimg):flatDepth(asp)}catch(e){D=flatDepth(asp)}
+  const m={img,bimg,tex:mkTex(img),mesh:buildMesh(D,asp)};if(bimg){m.btex=mkTex(bimg);m.bmesh=buildMesh(D,asp,true)}
+  return meshes[p.id]=m}
 
-let yaw=-.5,pitch=.04,vy=0,drag=false,lx=0,ly=0,lastMove=0,fade=0,fadeTo=1,interacted=false,pending=-1;
+let full=false,bmesh=null,btex=null,yaw=-.5,pitch=.04,vy=0,drag=false,lx=0,ly=0,lastMove=0,fade=0,fadeTo=1,interacted=false,pending=-1;
 const LIM=.7,HARD=.84;
 const hideHint=()=>{if(!interacted){interacted=true;$('#hint').classList.add('off')}};
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;drag=true;lx=e.clientX;ly=e.clientY;vy=0;sv=0;stage.setPointerCapture(e.pointerId)});
 stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;lastMove=performance.now();hideHint();
   if(spinOn&&S){const per=S.n/(stage.clientWidth*1.15)*(P[cur].dir||1);spos-=dx*per;sv=-dx*per;return}
-  const over=Math.max(0,Math.abs(yaw)-LIM),k=1/(1+over*4);yaw=Math.max(-HARD,Math.min(HARD,yaw+dx*.009*k));vy=dx*.009*k;
+  if(full){yaw+=dx*.009;vy=dx*.009}else{const over=Math.max(0,Math.abs(yaw)-LIM),k=1/(1+over*4);yaw=Math.max(-HARD,Math.min(HARD,yaw+dx*.009*k));vy=dx*.009*k}
   if(e.pointerType==='mouse')pitch=Math.max(-.2,Math.min(.25,pitch+dy*.004));
-  if(!GLok)$('#fb').style.transform=`perspective(900px) rotateY(${yaw*57.3}deg)`});
+  if(!GLok)fbT()});
+function fbT(){const m=meshes[P[cur]&&P[cur].id];if(!m)return;const fb=$('#fb'),bk=full&&!!m.bimg&&Math.cos(yaw)<0,src=(bk?m.bimg:m.img).src;if(fb.getAttribute('src')!==src)fb.src=src;
+  fb.style.transform=`perspective(900px) rotateY(${yaw*57.3}deg)${bk?' scaleX(-1)':''}`}
 const end=()=>{drag=false;lastMove=performance.now()};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 
@@ -1070,10 +1074,11 @@ const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 
 function frame(now){requestAnimationFrame(frame);
   if(spinOn&&S){if(!drag){spos+=sv;sv*=.92;if(!reduce&&now-lastMove>2600)spos+=S.n/540}drawSpin();return}
-  if(!drag){yaw=Math.max(-HARD,Math.min(HARD,yaw+vy));vy*=.93;if(Math.abs(yaw)>LIM)yaw+=(Math.sign(yaw)*LIM-yaw)*.14;
-    if(!reduce&&now-lastMove>2600){vy*=.9;yaw+=(Math.sin(now/1700)*.5-yaw)*.012}}
+  if(!drag){if(full){yaw+=vy;vy*=.95;if(!reduce&&now-lastMove>2600){vy*=.9;yaw+=.0045}if(yaw>Math.PI)yaw-=2*Math.PI;else if(yaw<-Math.PI)yaw+=2*Math.PI}
+    else{yaw=Math.max(-HARD,Math.min(HARD,yaw+vy));vy*=.93;if(Math.abs(yaw)>LIM)yaw+=(Math.sign(yaw)*LIM-yaw)*.14;
+    if(!reduce&&now-lastMove>2600){vy*=.9;yaw+=(Math.sin(now/1700)*.5-yaw)*.012}}}
   fade+=(fadeTo-fade)*.16;if(pending>=0&&fade<.04){apply(pending);pending=-1}
-  if(!GLok||!mesh)return;
+  if(!GLok){if(full)fbT();return}if(!mesh)return;
   gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const Lo=layout(),asp=cv.width/cv.height,f=30*Math.PI/180,th=Math.tan(f/2)*2,m=mesh.aspect;
   const dist=Math.max(1/(Lo.F*th),m/(.9*th*asp));const vh=th*dist,ox=Lo.cx*vh*asp,oy=-Lo.cy*vh;
@@ -1081,10 +1086,13 @@ function frame(now){requestAnimationFrame(frame);
   gl.uniformMatrix4fv(loc.uMVP,false,new Float32Array(mul(persp(f,asp,.1,30),mul(V,M))));gl.uniformMatrix4fv(loc.uM,false,new Float32Array(M));
   gl.uniformMatrix3fv(loc.uNM,false,new Float32Array([M[0],M[1],M[2],M[4],M[5],M[6],M[8],M[9],M[10]]));
   gl.uniform3fv(loc.uCam,[-ox,-oy,dist]);gl.uniform1f(loc.uFade,Math.min(1,fade));
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(loc.uT,0);
-  [['aP',mesh.p,3],['aN',mesh.n,3],['aU',mesh.u,2]].forEach(([n,b,s])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],s,gl.FLOAT,false,0,0)});
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.i);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0)}
-function apply(i){const p=P[i],m=meshes[p.id];if(GLok){mesh=m.mesh;tex=m.tex}else{$('#fb').src=m.img.src;$('#fb').alt='Polo '+p.name}
+  gl.activeTexture(gl.TEXTURE0);gl.uniform1i(loc.uT,0);
+  const draw=(ms,tx)=>{gl.bindTexture(gl.TEXTURE_2D,tx);
+    [['aP',ms.p,3],['aN',ms.n,3],['aU',ms.u,2]].forEach(([n,b,s])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(loc[n]);gl.vertexAttribPointer(loc[n],s,gl.FLOAT,false,0,0)});
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ms.i);gl.drawElements(gl.TRIANGLES,ms.count,gl.UNSIGNED_SHORT,0)};
+  draw(mesh,tex);if(bmesh)draw(bmesh,btex)}
+function apply(i){const p=P[i],m=meshes[p.id];full=!!(GLok?m.bmesh:m.bimg);$('#hintT').textContent=full?'Girala con el dedo · 360°':'Girala con el dedo';
+  if(GLok){mesh=m.mesh;tex=m.tex;bmesh=m.bmesh||null;btex=m.btex||null}else{$('#fb').src=m.img.src;$('#fb').alt='Polo '+p.name}
   yaw=-.7;vy=.05;fadeTo=1;$('#loading').style.display='none';$('#hint').classList.add('on')}
 async function select(i){if(i===cur)return;cur=i;const p=P[i];
   const r=document.documentElement.style;r.setProperty('--a1',p.a1);r.setProperty('--a2',p.a2);
