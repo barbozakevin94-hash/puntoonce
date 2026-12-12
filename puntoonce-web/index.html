@@ -919,11 +919,15 @@ $('#sgrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if
 const ROPA = [
   {id:'vintage-crema', name:'Vintage Crema', full:'polo Vintage Crema', art:'la', kind:'Polo a rayas', color:'Crema', hex:'#efe6d2', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
   {id:'vintage-azul',  name:'Vintage Azul',  full:'polo Vintage Azul',  art:'la', kind:'Polo a rayas', color:'Azul marino', hex:'#1f2a4a', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
+  {id:'barca',    name:'Barça',          full:'polo Barça',          art:'la', kind:'Polo a rayas', color:'Azul y grana', hex:'#2a2f6e', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
+  {id:'saints',   name:'Saints Studios', full:'polo Saints Studios', art:'la', kind:'Polo',         color:'Negro',        hex:'#151515', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
+  {id:'venezia',  name:'Venezia',        full:'polo Venezia',        art:'la', kind:'Polo a rayas', color:'Celeste',      hex:'#a9c6e3', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
   {id:'meraki',   name:'Jean Meraki',   kind:'Jean recto',     color:'Azul lavado',    hex:'#5f7fa3', price:1590, n:4, sizes:['38','40','42','44','46']},
   {id:'bermuda',  name:'Bermuda Estrella', kind:'Bermuda de jean', color:'Negro lavado', hex:'#3a3a3a', price:1390, n:4, sizes:['28','30','32','34','36','38']},
-  {id:'estrella', name:'Jean Estrella', kind:'Jean baggy',     color:'Azul lavado',    hex:'#7d9bb3', price:1590, was:2750, n:4, sizes:['38','40','42','44','46']},
-  {id:'mrk',      name:'Conjunto MRK',  kind:'Remera + short', color:'Negro y blanco', hex:'#151515', price:1990, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
-  {id:'air',      name:'Conjunto Air',  kind:'Remera + short', color:'Negro',          hex:'#151515', price:2200, was:3300, n:3, sizes:['S','M','L','XL','XXL']}
+  {id:'chavo',    name:'Bermuda Chavo', full:'bermuda Chavo', art:'la', kind:'Bermuda de jean', color:'Azul a cuadros', hex:'#3f72b5', price:null, n:5, sizes:['28','30','32','34','36','38']},
+  {id:'estrella', name:'Jean Estrella', kind:'Jean baggy',     color:'Azul lavado',    hex:'#7d9bb3', price:1590, was:2750, n:5, sizes:['38','40','42','44','46']},
+  {id:'mrk',      name:'Conjunto MRK',  kind:'Remera + short', color:'Negro y blanco', hex:'#151515', price:1990, was:2900, n:6, sizes:['S','M','L','XL','XXL']},
+  {id:'air',      name:'Conjunto Air',  kind:'Remera + short', color:'Negro',          hex:'#151515', price:2200, was:3300, n:5, sizes:['S','M','L','XL','XXL']}
 ];
 const rPic = (r,k=1) => `img/ropa/${r.id}-${k}.webp`;
 bag = bag.filter(it => !isR(it) || rById(it.id)); store.set('tfc_bag',bag); renderBagCount();
