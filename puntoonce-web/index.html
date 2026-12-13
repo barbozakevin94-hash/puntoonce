@@ -1143,8 +1143,8 @@ const R3={yaw:-.45,pitch:.03,vy:0,drag:false,lx:0,ly:0,last:0,fade:0,run:false,f
 function r3Free(){const G=R3.G,m=R3.m;if(!G||!m||!m.tex)return;[m.tex,m.btex].forEach(t=>t&&G.deleteTexture(t));
   [m.mesh,m.bmesh].forEach(x=>x&&['p','n','u','i'].forEach(k=>G.deleteBuffer(x[k])))}
 /* relieve desde la silueta: distancia al borde, suavizada; así cada prenda nueva solo necesita su recorte */
-function depthFromAlpha(img){const dw=96,dh=Math.max(8,Math.round(dw*img.height/img.width)),c=document.createElement('canvas');c.width=dw;c.height=dh;
-  const x=c.getContext('2d');x.drawImage(img,0,0,dw,dh);const a=x.getImageData(0,0,dw,dh).data,n=dw*dh,m=new Float32Array(n),d=new Float32Array(n),R2=Math.SQRT2;
+function depthFromAlpha(img,bimg){const dw=96,dh=Math.max(8,Math.round(dw*img.height/img.width)),c=document.createElement('canvas');c.width=dw;c.height=dh;
+  const x=c.getContext('2d');x.drawImage(img,0,0,dw,dh);if(bimg){x.save();x.translate(dw,0);x.scale(-1,1);x.drawImage(bimg,0,0,dw,dh);x.restore()}const a=x.getImageData(0,0,dw,dh).data,n=dw*dh,m=new Float32Array(n),d=new Float32Array(n),R2=Math.SQRT2;
   for(let k=0;k<n;k++){m[k]=a[k*4+3]/255;d[k]=m[k]>.5?1e9:0}
   for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){const k=j*dw+i;if(!d[k])continue;let v=(i===0||j===0)?1:d[k];
     if(i>0)v=Math.min(v,d[k-1]+1);if(j>0){v=Math.min(v,d[k-dw]+1);if(i>0)v=Math.min(v,d[k-dw-1]+R2);if(i<dw-1)v=Math.min(v,d[k-dw+1]+R2)}d[k]=v}
@@ -1157,7 +1157,7 @@ function depthFromAlpha(img){const dw=96,dh=Math.max(8,Math.round(dw*img.height/
 async function r3Prep(r){const b='img/ropa/'+r.id+'-3d',G=R3.G;
   const[img,bimg]=await Promise.all([loadImg(b+'.webp'),r.back?loadImg(b+'-back.webp').catch(()=>null):null]);
   if(!G)return{img,bimg};
-  const asp=img.width/img.height;let D;try{D=depthFromAlpha(img)}catch(e){D=flatDepth(asp)}
+  const asp=img.width/img.height;let D;try{D=depthFromAlpha(img,bimg)}catch(e){D=flatDepth(asp)}
   const m={img,bimg,tex:mkTex(img,G,R3.an),mesh:buildMesh(D,asp,false,G)};if(bimg){m.btex=mkTex(bimg,G,R3.an);m.bmesh=buildMesh(D,asp,true,G)}return m}
 function r3Open(r){$('#ropaGal').prepend(R3.el);R3.cur=r;R3.used=false;r3Free();R3.m=null;R3.fade=0;R3.yaw=-.45;R3.pitch=.03;R3.vy=.04;R3.last=0;
   R3.h.lastChild.textContent=(r.art==='la'?'Girala':'Giralo')+' con el dedo'+(r.back?' · 360°':'');R3.h.classList.remove('off');
