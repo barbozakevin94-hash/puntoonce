@@ -388,6 +388,15 @@ input[type=text]{border-radius:12px}
 .member{background:linear-gradient(140deg,#121212,#2a2a28 55%,#5e5c56);box-shadow:none}
 .member .p{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 .gal img{border-radius:12px}
+.g3d{position:relative;flex:none;height:min(46svh,340px);aspect-ratio:4/5;border-radius:12px;overflow:hidden;scroll-snap-align:center;background:radial-gradient(120% 90% at 50% 36%,#fff 0%,#f1f3f5 58%,#e2e6eb 100%);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.g3d:active{cursor:grabbing}.g3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.g3d .fb3{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;display:none;border-radius:0;background:none;aspect-ratio:auto}
+.g3d::after{content:'';position:absolute;left:24%;right:24%;bottom:3.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,28,36,.2),transparent);pointer-events:none}
+.g3d .b3{position:absolute;top:10px;left:10px;z-index:1;min-height:26px;padding:0 8px;border-radius:4px;background:rgba(255,255,255,.85);font-size:11px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:5px}
+.g3d .ld{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute);pointer-events:none}
+.g3d .h3{position:absolute;z-index:1;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.g3d .h3.off{opacity:0}
+.sprod .v3d{left:auto;right:10px;box-shadow:0 0 0 1px rgba(14,18,22,.08)}
 .toast{border-radius:10px;font-weight:500}
 /* pago seguro */
 .safe{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0;font-size:13px;line-height:1.35;color:var(--ink)}
@@ -915,7 +924,9 @@ $('#sgrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if
 
 /* ---------- conjuntos y jeans ---------- */
 /* price: precio de venta al público en pesos. Si es null, la web muestra "Consultá el precio" y el mensaje lo pregunta.
-   was: precio anterior que se muestra tachado (opcional). sizes: talles que se pueden elegir. */
+   was: precio anterior que se muestra tachado (opcional). sizes: talles que se pueden elegir.
+   3D: cada prenda se gira con el dedo desde img/ropa/<id>-3d.webp (frente recortado, fondo transparente); el relieve sale de la silueta.
+   Con back:1 y la espalda recortada en img/ropa/<id>-3d-back.webp gira 360°. */
 const ROPA = [
   {id:'vintage-crema', name:'Vintage Crema', full:'polo Vintage Crema', art:'la', kind:'Polo a rayas', color:'Crema', hex:'#efe6d2', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
   {id:'vintage-azul',  name:'Vintage Azul',  full:'polo Vintage Azul',  art:'la', kind:'Polo a rayas', color:'Azul marino', hex:'#1f2a4a', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
@@ -923,7 +934,7 @@ const ROPA = [
   {id:'saints',   name:'Saints Studios', full:'polo Saints Studios', art:'la', kind:'Polo',         color:'Negro',        hex:'#151515', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
   {id:'venezia',  name:'Venezia',        full:'polo Venezia',        art:'la', kind:'Polo a rayas', color:'Celeste',      hex:'#a9c6e3', price:1890, was:2900, n:4, sizes:['S','M','L','XL','XXL']},
   {id:'meraki',   name:'Jean Meraki',   kind:'Jean recto',     color:'Azul lavado',    hex:'#5f7fa3', price:1590, n:4, sizes:['38','40','42','44','46']},
-  {id:'bermuda',  name:'Bermuda Estrella', kind:'Bermuda de jean', color:'Negro lavado', hex:'#3a3a3a', price:1390, n:4, sizes:['28','30','32','34','36','38']},
+  {id:'bermuda',  name:'Bermuda Estrella', full:'bermuda Estrella', art:'la', kind:'Bermuda de jean', color:'Negro lavado', hex:'#3a3a3a', price:1390, n:4, sizes:['28','30','32','34','36','38']},
   {id:'chavo',    name:'Bermuda Chavo', full:'bermuda Chavo', art:'la', kind:'Bermuda de jean', color:'Azul a cuadros', hex:'#3f72b5', price:null, n:5, sizes:['28','30','32','34','36','38']},
   {id:'estrella', name:'Jean Estrella', kind:'Jean baggy',     color:'Azul lavado',    hex:'#7d9bb3', price:1590, was:2750, n:5, sizes:['38','40','42','44','46']},
   {id:'mrk',      name:'Conjunto MRK',  kind:'Remera + short', color:'Negro y blanco', hex:'#151515', price:1990, was:2900, n:6, sizes:['S','M','L','XL','XXL']},
@@ -953,7 +964,7 @@ function renderRopa(){const r=rCur,L=ropaMsgs(r),z=rSize();if(rSel>=L.length)rSe
   $('#ropaPrev').textContent=L[rSel].m;$('#ropaGo').href=waUrl(L[rSel].m)}
 function openRopa(i){rCur=ROPA[i];rSel=0;
   $('#ropaK').textContent=`${rCur.kind.toUpperCase()} · ${rCur.color.toUpperCase()}`;$('#ropaT').textContent=rCur.name;$('#ropaP').innerHTML=sPrice(rCur);
-  $('#ropaGal').innerHTML=Array.from({length:rCur.n},(_,k)=>`<img src="${rPic(rCur,k+1)}" alt="${esc(rCur.name)}, foto ${k+1}" loading="lazy">`).join('');
+  $('#ropaGal').innerHTML=Array.from({length:rCur.n},(_,k)=>`<img src="${rPic(rCur,k+1)}" alt="${esc(rCur.name)}, foto ${k+1}" loading="lazy">`).join('');r3Open(rCur);
   $('#ropaAdd').style.display=rCur.price?'flex':'none';
   $('#ropaFine').textContent=`Talles ${rCur.sizes[0]} al ${rCur.sizes[rCur.sizes.length-1]} · Envío en el día a todo Montevideo · Al interior despachamos en el día por DAC o la agencia que prefieras.`;
   renderRopa();openSheet('#ropaSheet');$('#ropaGal').scrollLeft=0}
@@ -962,7 +973,7 @@ $('#ropaOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(
 $('#ropaAdd').addEventListener('click',()=>{const z=rSize();bag.push({t:'r',id:rCur.id,size:z&&z!=='No sé'?z:''});store.set('tfc_bag',bag);renderBagCount();toast(`${rCur.name} sumado al pedido`);closeSheets()});
 const rOff = r => r.price && r.was > r.price ? `<span class="off rof">−${Math.floor((1-r.price/r.was)*100)}%</span>` : '';
 const rPr = r => r.price ? `<span class="now">${money(r.price)}</span>${r.was>r.price?`<span class="was">${money(r.was)}</span>`:''}` : `<span class="ask">Consultá el precio</span>`;
-$('#rgrid').innerHTML=ROPA.map((r,i)=>`<article class="card prod sprod"><button type="button" class="ph2" data-r="${i}" aria-label="Ver ${r.name}">${rOff(r)}<img src="${rPic(r)}" alt="${r.name}" loading="lazy"></button><div class="meta"><div><h3>${r.name}</h3><small class="pr">${rPr(r)}</small></div><button class="dark" type="button" data-r="${i}" aria-label="Pedir ${r.name}"><svg class="i"><use href="#arrow"/></svg></button></div></article>`).join('');
+$('#rgrid').innerHTML=ROPA.map((r,i)=>`<article class="card prod sprod"><button type="button" class="ph2" data-r="${i}" aria-label="Ver ${r.name} en 3D">${rOff(r)}<span class="v3d">3D</span><img src="${rPic(r)}" alt="${r.name}" loading="lazy"></button><div class="meta"><div><h3>${r.name}</h3><small class="pr">${rPr(r)}</small></div><button class="dark" type="button" data-r="${i}" aria-label="Pedir ${r.name}"><svg class="i"><use href="#arrow"/></svg></button></div></article>`).join('');
 $('#rgrid').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)openRopa(+b.dataset.r)});
 
 /* ---------- precios y cuenta regresiva ---------- */
@@ -1012,21 +1023,21 @@ const layout=()=>{const a=stage.clientWidth/stage.clientHeight;return a>1.1?{F:.
 function depthOf(img){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);
   const d=x.getImageData(0,0,c.width,c.height).data,out=new Float32Array(c.width*c.height);for(let i=0;i<out.length;i++)out[i]=d[i*4]/255;return{dw:c.width,dh:c.height,dep:out}}
 function flatDepth(aspect){const dw=64,dh=Math.round(64/aspect),dep=new Float32Array(dw*dh);for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){const x=(i/(dw-1)-.5)*2;dep[j*dw+i]=Math.sqrt(Math.max(0,1-x*x))*.8+.01}return{dw,dh,dep}}
-function buildMesh(D,aspect,bk){const{dw,dh,dep}=D,n=dw*dh,Z=.13,pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);
+function buildMesh(D,aspect,bk,G=gl){const{dw,dh,dep}=D,n=dw*dh,Z=.13,pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);
   const dx=aspect/(dw-1),dy=1/(dh-1),z=(i,j)=>dep[Math.min(dh-1,Math.max(0,j))*dw+Math.min(dw-1,Math.max(0,i))]*Z;
   for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){const k=j*dw+i,u=i/(dw-1),v=j/(dh-1);pos[k*3]=(u-.5)*aspect;pos[k*3+1]=.5-v;pos[k*3+2]=bk?-z(i,j):z(i,j);uv[k*2]=bk?1-u:u;uv[k*2+1]=v;
     const gx=(z(i+1,j)-z(i-1,j))/(2*dx),gy=-(z(i,j+1)-z(i,j-1))/(2*dy),l=Math.hypot(gx,gy,1);nor[k*3]=-gx/l;nor[k*3+1]=-gy/l;nor[k*3+2]=(bk?-1:1)/l}
   const idx=[];for(let j=0;j<dh-1;j++)for(let i=0;i<dw-1;i++){const a=j*dw+i,b=a+1,c=a+dw,d=c+1;if(Math.max(dep[a],dep[b],dep[c],dep[d])>.002){if(bk)idx.push(a,b,c,b,d,c);else idx.push(a,c,b,b,c,d)}}
-  const buf=(data,tgt=gl.ARRAY_BUFFER)=>{const B=gl.createBuffer();gl.bindBuffer(tgt,B);gl.bufferData(tgt,data,gl.STATIC_DRAW);return B};
-  return{p:buf(pos),n:buf(nor),u:buf(uv),i:buf(new Uint16Array(idx),gl.ELEMENT_ARRAY_BUFFER),count:idx.length,aspect}}
+  const buf=(data,tgt=G.ARRAY_BUFFER)=>{const B=G.createBuffer();G.bindBuffer(tgt,B);G.bufferData(tgt,data,G.STATIC_DRAW);return B};
+  return{p:buf(pos),n:buf(nor),u:buf(uv),i:buf(new Uint16Array(idx),G.ELEMENT_ARRAY_BUFFER),count:idx.length,aspect}}
 const meshes={};
-function mkTex(img){const max=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)),pot=n=>Math.min(max,2**Math.ceil(Math.log2(n)));
+function mkTex(img,G=gl,an=aniso){const max=Math.min(2048,G.getParameter(G.MAX_TEXTURE_SIZE)),pot=n=>Math.min(max,2**Math.ceil(Math.log2(n)));
   const c=document.createElement('canvas');c.width=pot(img.width);c.height=pot(img.height);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);
-  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return t}
+  const t=G.createTexture();G.bindTexture(G.TEXTURE_2D,t);G.pixelStorei(G.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  G.texImage2D(G.TEXTURE_2D,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,c);G.generateMipmap(G.TEXTURE_2D);
+  G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE);
+  G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR_MIPMAP_LINEAR);G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MAG_FILTER,G.LINEAR);
+  if(an)G.texParameterf(G.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,G.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return t}
 /* frente + espalda: la espalda es una segunda cara detrás, con la misma silueta, así la polo gira 360° */
 async function prepare(i){const p=P[i];if(meshes[p.id])return meshes[p.id];
   const[img,dimg,bimg]=await Promise.all([loadImg('img/'+p.id+'.webp'),loadImg('img/'+p.id+'_depth.png').catch(()=>null),p.back?loadImg('img/'+p.id+'_back.webp').catch(()=>null):null]);
@@ -1104,6 +1115,73 @@ addEventListener('hashchange',()=>{const k=P.findIndex(p=>'#'+p.id===location.ha
 select(Math.max(0,P.findIndex(p=>'#'+p.id===location.hash)));
 requestAnimationFrame(frame);
 setTimeout(()=>P.forEach((p,i)=>{if(!p.spin)prepare(i).catch(()=>{})}),1200);
+
+/* ---------- ropa nueva en 3D: primera foto de la galería, se gira con el dedo ---------- */
+const R3={yaw:-.45,pitch:.03,vy:0,drag:false,lx:0,ly:0,last:0,fade:0,run:false,full:false,used:false,cur:null,m:null};
+{const el=document.createElement('div');el.className='g3d';
+  el.innerHTML='<canvas aria-hidden="true"></canvas><img class="fb3" alt=""><span class="b3">3D</span><span class="ld">Cargando…</span><span class="h3"><svg class="i" style="width:17px;height:17px"><use href="#spin3"/></svg><span></span></span>';
+  R3.el=el;R3.cv=el.querySelector('canvas');R3.fb=el.querySelector('.fb3');R3.ld=el.querySelector('.ld');R3.h=el.querySelector('.h3');
+  const G=R3.cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
+  if(G){try{const sh=(t,src)=>{const o=G.createShader(t);G.shaderSource(o,src);G.compileShader(o);if(!G.getShaderParameter(o,G.COMPILE_STATUS))throw G.getShaderInfoLog(o);return o};
+    const pr=G.createProgram();G.attachShader(pr,sh(G.VERTEX_SHADER,VS));G.attachShader(pr,sh(G.FRAGMENT_SHADER,FS));G.linkProgram(pr);
+    if(!G.getProgramParameter(pr,G.LINK_STATUS))throw G.getProgramInfoLog(pr);G.useProgram(pr);
+    const L={};['aP','aN','aU'].forEach(n=>L[n]=G.getAttribLocation(pr,n));['uMVP','uM','uNM','uT','uCam','uFade'].forEach(n=>L[n]=G.getUniformLocation(pr,n));
+    G.enable(G.DEPTH_TEST);G.enable(G.BLEND);G.blendFunc(G.ONE,G.ONE_MINUS_SRC_ALPHA);G.clearColor(0,0,0,0);
+    R3.G=G;R3.L=L;R3.an=G.getExtension('EXT_texture_filter_anisotropic')||G.getExtension('WEBKIT_EXT_texture_filter_anisotropic')}catch(err){console.warn(err)}}
+  if(!R3.G){R3.cv.style.display='none';R3.fb.style.display='block'}
+  const LIM=.7,HARD=.84;
+  el.addEventListener('pointerdown',e=>{R3.drag=true;R3.lx=e.clientX;R3.ly=e.clientY;R3.vy=0;try{el.setPointerCapture(e.pointerId)}catch(_){}
+    R3.h.classList.add('off');if(!R3.used&&R3.cur){R3.used=true;T('Girar 3D',{producto:R3.cur.name})}});
+  el.addEventListener('pointermove',e=>{if(!R3.drag)return;const dx=e.clientX-R3.lx,dy=e.clientY-R3.ly;R3.lx=e.clientX;R3.ly=e.clientY;R3.last=performance.now();
+    if(R3.full){R3.yaw+=dx*.011;R3.vy=dx*.011}else{const over=Math.max(0,Math.abs(R3.yaw)-LIM),k=1/(1+over*4);R3.yaw=Math.max(-HARD,Math.min(HARD,R3.yaw+dx*.011*k));R3.vy=dx*.011*k}
+    if(e.pointerType==='mouse')R3.pitch=Math.max(-.2,Math.min(.25,R3.pitch+dy*.004))});
+  const end=()=>{R3.drag=false;R3.last=performance.now()};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  R3.step=now=>{if(R3.drag)return;
+    if(R3.full){R3.yaw+=R3.vy;R3.vy*=.95;if(!reduce&&now-R3.last>2600){R3.vy*=.9;R3.yaw+=.0045}if(R3.yaw>Math.PI)R3.yaw-=2*Math.PI;else if(R3.yaw<-Math.PI)R3.yaw+=2*Math.PI}
+    else{R3.yaw=Math.max(-HARD,Math.min(HARD,R3.yaw+R3.vy));R3.vy*=.93;if(Math.abs(R3.yaw)>LIM)R3.yaw+=(Math.sign(R3.yaw)*LIM-R3.yaw)*.14;
+      if(!reduce&&now-R3.last>2600){R3.vy*=.9;R3.yaw+=(Math.sin(now/1700)*.5-R3.yaw)*.012}}}}
+function r3Free(){const G=R3.G,m=R3.m;if(!G||!m||!m.tex)return;[m.tex,m.btex].forEach(t=>t&&G.deleteTexture(t));
+  [m.mesh,m.bmesh].forEach(x=>x&&['p','n','u','i'].forEach(k=>G.deleteBuffer(x[k])))}
+/* relieve desde la silueta: distancia al borde, suavizada; así cada prenda nueva solo necesita su recorte */
+function depthFromAlpha(img){const dw=96,dh=Math.max(8,Math.round(dw*img.height/img.width)),c=document.createElement('canvas');c.width=dw;c.height=dh;
+  const x=c.getContext('2d');x.drawImage(img,0,0,dw,dh);const a=x.getImageData(0,0,dw,dh).data,n=dw*dh,m=new Float32Array(n),d=new Float32Array(n),R2=Math.SQRT2;
+  for(let k=0;k<n;k++){m[k]=a[k*4+3]/255;d[k]=m[k]>.5?1e9:0}
+  for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){const k=j*dw+i;if(!d[k])continue;let v=(i===0||j===0)?1:d[k];
+    if(i>0)v=Math.min(v,d[k-1]+1);if(j>0){v=Math.min(v,d[k-dw]+1);if(i>0)v=Math.min(v,d[k-dw-1]+R2);if(i<dw-1)v=Math.min(v,d[k-dw+1]+R2)}d[k]=v}
+  let mx=0;for(let j=dh-1;j>=0;j--)for(let i=dw-1;i>=0;i--){const k=j*dw+i;if(!d[k])continue;let v=(i===dw-1||j===dh-1)?Math.min(1,d[k]):d[k];
+    if(i<dw-1)v=Math.min(v,d[k+1]+1);if(j<dh-1){v=Math.min(v,d[k+dw]+1);if(i<dw-1)v=Math.min(v,d[k+dw+1]+R2);if(i>0)v=Math.min(v,d[k+dw-1]+R2)}d[k]=v;if(v>mx)mx=v}
+  for(let k=0;k<n;k++)d[k]=mx?Math.pow(d[k]/mx,.6):0;
+  const t=new Float32Array(n);for(let p=0;p<2;p++){for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){let s=0,c2=0;for(let q=-1;q<=1;q++){const ii=i+q;if(ii>=0&&ii<dw){s+=d[j*dw+ii];c2++}}t[j*dw+i]=s/c2}
+    for(let j=0;j<dh;j++)for(let i=0;i<dw;i++){let s=0,c2=0;for(let q=-1;q<=1;q++){const jj=j+q;if(jj>=0&&jj<dh){s+=t[jj*dw+i];c2++}}d[j*dw+i]=s/c2}}
+  for(let k=0;k<n;k++)d[k]=m[k]>.02?Math.max(d[k]*Math.min(1,m[k]*1.5),.012):0;return{dw,dh,dep:d}}
+async function r3Prep(r){const b='img/ropa/'+r.id+'-3d',G=R3.G;
+  const[img,bimg]=await Promise.all([loadImg(b+'.webp'),r.back?loadImg(b+'-back.webp').catch(()=>null):null]);
+  if(!G)return{img,bimg};
+  const asp=img.width/img.height;let D;try{D=depthFromAlpha(img)}catch(e){D=flatDepth(asp)}
+  const m={img,bimg,tex:mkTex(img,G,R3.an),mesh:buildMesh(D,asp,false,G)};if(bimg){m.btex=mkTex(bimg,G,R3.an);m.bmesh=buildMesh(D,asp,true,G)}return m}
+function r3Open(r){$('#ropaGal').prepend(R3.el);R3.cur=r;R3.used=false;r3Free();R3.m=null;R3.fade=0;R3.yaw=-.45;R3.pitch=.03;R3.vy=.04;R3.last=0;
+  R3.h.lastChild.textContent=(r.art==='la'?'Girala':'Giralo')+' con el dedo'+(r.back?' · 360°':'');R3.h.classList.remove('off');
+  R3.ld.textContent='Cargando…';R3.ld.style.display='grid';R3.fb.removeAttribute('src');R3.fb.alt=r.name+' en 3D';
+  r3Prep(r).then(m=>{if(R3.cur!==r){if(m.tex){R3.m=m;r3Free()}return}R3.m=m;R3.full=!!m.bimg;R3.ld.style.display='none';if(!R3.G)R3.fb.src=m.img.src})
+    .catch(()=>{if(R3.cur===r)R3.ld.textContent='No se pudo cargar'});
+  if(!R3.run){R3.run=true;requestAnimationFrame(r3Frame)}}
+function r3Frame(now){if(!$('#ropaSheet').classList.contains('on')){R3.run=false;return}requestAnimationFrame(r3Frame);
+  R3.step(now);const m=R3.m;if(!m)return;
+  if(!R3.G){const bk=R3.full&&Math.cos(R3.yaw)<0,src=(bk?m.bimg:m.img).src;if(R3.fb.getAttribute('src')!==src)R3.fb.src=src;
+    R3.fb.style.transform=`perspective(900px) rotateY(${R3.yaw*57.3}deg)${bk?' scaleX(-1)':''}`;return}
+  const G=R3.G,L=R3.L,cv=R3.cv,r=Math.min(devicePixelRatio||1,2),w=Math.round(R3.el.clientWidth*r),h=Math.round(R3.el.clientHeight*r);if(!w||!h)return;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  R3.fade+=(1-R3.fade)*.14;
+  G.viewport(0,0,w,h);G.clear(G.COLOR_BUFFER_BIT|G.DEPTH_BUFFER_BIT);
+  const asp=w/h,f=30*Math.PI/180,th=Math.tan(f/2)*2,ma=m.mesh.aspect,dist=Math.max(1/(.82*th),ma/(.84*th*asp)),oy=.025*th*dist;
+  const M=mul(rotX(R3.pitch),rotY(R3.yaw)),V=[1,0,0,0,0,1,0,0,0,0,1,0,0,oy,-dist,1];
+  G.uniformMatrix4fv(L.uMVP,false,new Float32Array(mul(persp(f,asp,.1,30),mul(V,M))));G.uniformMatrix4fv(L.uM,false,new Float32Array(M));
+  G.uniformMatrix3fv(L.uNM,false,new Float32Array([M[0],M[1],M[2],M[4],M[5],M[6],M[8],M[9],M[10]]));
+  G.uniform3fv(L.uCam,[0,-oy,dist]);G.uniform1f(L.uFade,Math.min(1,R3.fade));G.activeTexture(G.TEXTURE0);G.uniform1i(L.uT,0);
+  const draw=(ms,tx)=>{G.bindTexture(G.TEXTURE_2D,tx);
+    [['aP',ms.p,3],['aN',ms.n,3],['aU',ms.u,2]].forEach(([n,b,s])=>{G.bindBuffer(G.ARRAY_BUFFER,b);G.enableVertexAttribArray(L[n]);G.vertexAttribPointer(L[n],s,G.FLOAT,false,0,0)});
+    G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,ms.i);G.drawElements(G.TRIANGLES,ms.count,G.UNSIGNED_SHORT,0)};
+  draw(m.mesh,m.tex);if(m.bmesh)draw(m.bmesh,m.btex)}
 }
 </script>
 </body>
