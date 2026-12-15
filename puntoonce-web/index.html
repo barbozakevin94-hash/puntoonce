@@ -466,6 +466,8 @@ footer .copy-r{flex-basis:100%;font-size:12px;opacity:.8}
 .pc .btn{min-height:48px;margin-top:6px;font-size:15px;background:var(--ink);color:#fff}
 .rcl{margin:6px 0 0;font-size:14px}
 .rcl:empty{display:none}
+/* lluvia de Navidad al entrar: encima de todo pero sin tapar los toques */
+.rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 @media(min-width:760px){.promos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:visible}.promos .pc{width:auto}.xb{max-width:440px}}
 </style>
 </head>
@@ -1083,6 +1085,28 @@ function tick(){if(wasP!==promo()||wasX!==xmas()){wasP=promo();wasX=xmas();rende
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('cdD',d);set('cdH',pad(h));set('cdM',pad(m));set('cdS',pad(sec))}
 renderPrices();tick();setInterval(tick,1000);
+
+/* ---------- lluvia de Navidad al entrar ----------
+   Cae por toda la pantalla unos 7 segundos y se va sola. Una vez por visita, solo hasta la fecha límite de Navidad (XMAS_MVD),
+   no tapa ningún botón y no aparece si el celular tiene activado "reducir movimiento". */
+(()=>{if(!xmas()||reduce)return;try{if(sessionStorage.getItem('p11_rain'))return;sessionStorage.setItem('p11_rain','1')}catch(e){}
+  const cv=document.createElement('canvas');cv.className='rain';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  const x=cv.getContext('2d'),R=Math.min(devicePixelRatio||1,2);let W=0,H=0;
+  const fit=()=>{W=innerWidth;H=innerHeight;cv.width=Math.round(W*R);cv.height=Math.round(H*R);x.setTransform(R,0,0,R,0,0)};fit();addEventListener('resize',fit);
+  const E=['🎁','🎄','⭐','❄️','🎅','🔔','❄️','🎁','🌟','❄️'],spr={};
+  const sprite=(e,s)=>{const k=e+s;if(spr[k])return spr[k];const c=document.createElement('canvas'),n=Math.ceil(s*1.4*R);c.width=c.height=n;const g=c.getContext('2d');
+    g.scale(R,R);g.font=`${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,n/R/2,n/R/2);return spr[k]=c};
+  const N=W<760?60:120,big=W<760?1:1.25,items=[];
+  for(let i=0;i<N;i++)items.push({e:E[i%E.length],s:Math.round((20+Math.random()*24)*big),x:Math.random()*W,y:-40-Math.random()*H,v:150+Math.random()*130,sw:10+Math.random()*30,ph:Math.random()*6.28,r:(Math.random()-.5)*.8,vr:(Math.random()-.5)*1.2});
+  const t0=performance.now();let last=t0;
+  const loop=now=>{const dt=Math.min(.05,(now-last)/1000),t=(now-t0)/1000;last=now;x.clearRect(0,0,W,H);
+    const fade=t<5.5?1:Math.max(0,1-(t-5.5)/1.5);let alive=0;
+    for(const p of items){p.y+=p.v*dt;p.r+=p.vr*dt;if(t<4.5&&p.y>H+40){p.y=-40;p.x=Math.random()*W}if(p.y>H+40)continue;alive++;if(p.y<-40)continue;
+      const im=sprite(p.e,p.s),w=im.width/R;x.save();x.globalAlpha=fade;x.translate(p.x+Math.sin(t*1.6+p.ph)*p.sw,p.y);x.rotate(p.r);x.drawImage(im,-w/2,-w/2,w,w);x.restore()}
+    if(fade>0&&alive)requestAnimationFrame(loop);else{cv.remove();removeEventListener('resize',fit)}};
+  requestAnimationFrame(loop);
+  setTimeout(()=>toast(`🎄 Navidad en Punto Once: 2 polos por ${money(PAIR)} con envío gratis`),500);
+})();
 
 /* ---------- imágenes (blob: WebGL nunca queda bloqueado) ---------- */
 const cache={};
