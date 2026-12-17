@@ -1016,7 +1016,11 @@ const ROPA = [
   {id:'buzo-trapstar-negro',back:1, top:1, name:'Trapstar Negro', full:'buzo Trapstar negro', kind:'Buzo oversize', color:'Negro', hex:'#151515', price:1590, n:4, sizes:['S','M','L']},
   {id:'buzo-trapstar-beige',back:1, top:1, name:'Trapstar Beige', full:'buzo Trapstar beige', kind:'Buzo oversize', color:'Beige', hex:'#d8c8b4', price:1590, n:4, sizes:['S','M','L']},
   {id:'tejida-motta', top:1,   name:'Tejida Motta',   full:'chomba tejida Motta', art:'la', kind:'Chomba tejida', color:'Rojo y negro', hex:'#c8372d', price:1990, n:3, sizes:['S','M','L','XL']},
-  {id:'camisa-zigzag', top:1,  name:'Camisa Zig Zag', full:'camisa Zig Zag', art:'la', kind:'Camisa tejida', color:'Crema', hex:'#e8dcc4', price:1590, n:3, sizes:['S','M','L','XL']}
+  {id:'camisa-zigzag', top:1,  name:'Camisa Zig Zag', full:'camisa Zig Zag', art:'la', kind:'Camisa tejida', color:'Crema', hex:'#e8dcc4', price:1590, n:3, sizes:['S','M','L','XL']},
+  /* Subaru: cuello polo, mismo costo que las polos, así que va al precio de las polos y entra en sus combos */
+  {id:'remera-serbero',back:1, top:1, name:'Remera Serbero', full:'remera Serbero', art:'la', kind:'Remera oversize', color:'Negro', hex:'#151515', price:1290, n:4, sizes:['S','M','L']},
+  {id:'remera-subaru-azul',    name:'Subaru Azul',    full:'polo Subaru azul',  art:'la', kind:'Remera cuello polo', color:'Azul marino', hex:'#2f3463', price:1890, n:3, sizes:['S','M','L','XL']},
+  {id:'remera-subaru-negra',   name:'Subaru Negra',   full:'polo Subaru negra', art:'la', kind:'Remera cuello polo', color:'Negro', hex:'#151515', price:1890, n:3, sizes:['S','M','L','XL']}
 ];
 const rPic = (r,k=1) => `img/ropa/${r.id}-${k}.webp`;
 if(!promo())ROPA.forEach(r=>{if(isPoloR(r)){r.price=REG;r.was=null}});
