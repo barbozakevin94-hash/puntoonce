@@ -483,6 +483,16 @@ footer .copy-r{flex-basis:100%;font-size:12px;opacity:.8}
 .szt th{font-weight:600;color:var(--ink);font-size:12.5px;letter-spacing:.02em}
 .szt td{color:var(--mute)}
 .szt td:first-child{font-weight:600;color:var(--ink)}
+/* ===== Barra con fondo de fútbol de los 90 =====
+   Solo cambia el fondo de la barra de PUNTO ONCE: un montaje de fútbol de los 90 en sepia (img/barra-futbol.webp),
+   con una capa negra al 30% para que el texto blanco se lea. Logo, menú, botones y carrito quedan igual; la línea de abajo es dorado envejecido. */
+.nav{background:#2b2118 url(img/barra-futbol.webp) center 38%/cover no-repeat;color:#fff;border-bottom:1px solid #b89a68;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.3);pointer-events:none}
+.nav .brand{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.nav .menu{text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.nav .pill{border-color:rgba(255,255,255,.38);background:rgba(0,0,0,.18)}
+.nav .badge{background:#fff;color:#121212}
+.nav :is(a,button):focus-visible{outline-color:#fff}
 </style>
 </head>
 <body>
