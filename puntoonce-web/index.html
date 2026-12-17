@@ -820,7 +820,7 @@ const isR = it => it.t === 'r', rById = id => ROPA.find(x => x.id === id);
    · Polos (todas, también las de Ropa nueva): cada 2, $3.500 con envío gratis.
    · Look polo + short: cada polo con una bermuda, jean o conjunto tiene $300 menos y envío gratis.
    Primero se arman los looks (ahorran un poco más) y las polos que quedan van de a 2. Sandalias suman su precio aparte. */
-const isPoloR = r => !!r && /polo/i.test(r.kind), isBottomR = r => !!r && !!r.price && !isPoloR(r);
+const isPoloR = r => !!r && /polo/i.test(r.kind), isBottomR = r => !!r && !!r.price && !isPoloR(r) && !r.top;
 function bagCalc(){const polos=[],bottoms=[],other=[];
   bag.forEach(it=>{
     if(isS(it)){const s=sById(it.id);if(s)other.push({now:s.price||0,was:s.was||s.price||0});return}
@@ -1007,7 +1007,16 @@ const ROPA = [
   {id:'chavo',back:1,    name:'Bermuda Chavo', full:'bermuda Chavo', art:'la', kind:'Bermuda de jean', color:'Azul a cuadros', hex:'#3f72b5', price:null, n:5, sizes:['28','30','32','34','36','38']},
   {id:'estrella',back:1, name:'Jean Estrella', kind:'Jean baggy',     color:'Azul lavado',    hex:'#7d9bb3', price:1590, was:2750, n:5, sizes:['38','40','42','44','46']},
   {id:'mrk',back:1,      name:'Conjunto MRK',  kind:'Remera + short', color:'Negro y blanco', hex:'#151515', price:1990, was:2900, n:6, sizes:['S','M','L','XL','XXL']},
-  {id:'air',back:1,      name:'Conjunto Air',  kind:'Remera + short', color:'Negro',          hex:'#151515', price:2200, was:3300, n:5, sizes:['S','M','L','XL','XXL']}
+  {id:'air',back:1,      name:'Conjunto Air',  kind:'Remera + short', color:'Negro',          hex:'#151515', price:2200, was:3300, n:5, sizes:['S','M','L','XL','XXL']},
+  /* dic. 2026, proveedor Napoles. top:1 = prenda de arriba que no es polo (no entra en el combo polo + short) */
+  {id:'conjunto-stuar',back:1, name:'Conjunto Stuar', kind:'Remera + short', color:'Negro y rosa', hex:'#151515', price:2190, n:4, sizes:['S','M','L','XL']},
+  {id:'conjunto-d',back:1,     name:'Conjunto D',     kind:'Remera + short', color:'Negro y gris', hex:'#2b2b2e', price:2190, n:4, sizes:['S','M','L','XL']},
+  {id:'jean-b',back:1,         name:'Jean B',         kind:'Jean baggy',     color:'Negro lavado', hex:'#3a3a3a', price:1590, n:4, sizes:['28','30','32','34','36','38']},
+  {id:'jean-parches',back:1,   name:'Jean Parches',   kind:'Jean con parches', color:'Celeste lavado', hex:'#a9c0d6', price:1590, n:4, sizes:['28','30','32','34','36','38']},
+  {id:'buzo-trapstar-negro',back:1, top:1, name:'Trapstar Negro', full:'buzo Trapstar negro', kind:'Buzo oversize', color:'Negro', hex:'#151515', price:1590, n:4, sizes:['S','M','L']},
+  {id:'buzo-trapstar-beige',back:1, top:1, name:'Trapstar Beige', full:'buzo Trapstar beige', kind:'Buzo oversize', color:'Beige', hex:'#d8c8b4', price:1590, n:4, sizes:['S','M','L']},
+  {id:'tejida-motta', top:1,   name:'Tejida Motta',   full:'chomba tejida Motta', art:'la', kind:'Chomba tejida', color:'Rojo y negro', hex:'#c8372d', price:1990, n:3, sizes:['S','M','L','XL']},
+  {id:'camisa-zigzag', top:1,  name:'Camisa Zig Zag', full:'camisa Zig Zag', art:'la', kind:'Camisa tejida', color:'Crema', hex:'#e8dcc4', price:1590, n:3, sizes:['S','M','L','XL']}
 ];
 const rPic = (r,k=1) => `img/ropa/${r.id}-${k}.webp`;
 if(!promo())ROPA.forEach(r=>{if(isPoloR(r)){r.price=REG;r.was=null}});
