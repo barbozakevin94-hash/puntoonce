@@ -752,7 +752,7 @@ const WA = '59896052412';
 const BRAND = 'Punto Once', PREFIX = 'P11', HOT = 'ondas';
 const SIZES = ['S','M','L','XL','XXL','No sé'];
 /* Precio promo de las polos: dura hasta esta fecha y hora (Montevideo). Al vencer, la web vuelve sola al precio normal (REG). */
-const REG = 2900, SALE = 1890, PROMO_END = new Date('2027-01-06T23:59:59-03:00');
+const REG = 2900, SALE = 1890, PROMO_END = new Date('2026-12-31T23:59:59-03:00');
 const promo = () => Date.now() < PROMO_END;
 /* Navidad: hasta cuándo se puede pedir para que llegue antes de Nochebuena. Pasadas esas fechas, los avisos de Navidad se van solos. */
 const XMAS_MVD = new Date('2026-12-24T12:00:00-03:00'), XMAS_INT = new Date('2026-12-22T23:59:59-03:00');
@@ -1019,7 +1019,7 @@ const ROPA = [
   {id:'venezia',back:1,  name:'Venezia',        full:'polo Venezia',        art:'la', kind:'Polo a rayas', color:'Celeste',      hex:'#a9c6e3', price:1890, was:2900, n:3, g:[1, 3, 4], sizes:['S','M','L','XL','XXL']},
   {id:'meraki',back:1,   name:'Jean Meraki',   kind:'Jean recto',     color:'Azul lavado',    hex:'#5f7fa3', price:1590, n:3, g:[1, 2, 4], sizes:['38','40','42','44','46']},
   {id:'bermuda',back:1,  name:'Bermuda Estrella', full:'bermuda Estrella', art:'la', kind:'Bermuda de jean', color:'Negro lavado', hex:'#3a3a3a', price:1390, n:3, g:[1, 2, 4], sizes:['28','30','32','34','36','38']},
-  {id:'chavo',back:1,    name:'Bermuda Chavo', full:'bermuda Chavo', art:'la', kind:'Bermuda de jean', color:'Azul a cuadros', hex:'#3f72b5', price:null, n:3, g:[1, 3, 5], sizes:['28','30','32','34','36','38']},
+  {id:'chavo',back:1,    name:'Bermuda Chavo', full:'bermuda Chavo', art:'la', kind:'Bermuda de jean', color:'Azul a cuadros', hex:'#3f72b5', price:1890, n:3, g:[1, 3, 5], sizes:['28','30','32','34','36','38']},
   {id:'estrella',back:1, name:'Jean Estrella', kind:'Jean baggy',     color:'Azul lavado',    hex:'#7d9bb3', price:1590, was:2750, n:3, g:[1, 2, 4], sizes:['38','40','42','44','46']},
   {id:'mrk',back:1,      name:'Conjunto MRK',  kind:'Remera + short', color:'Negro y blanco', hex:'#151515', price:1990, was:2900, n:3, g:[1, 4, 6], sizes:['S','M','L','XL','XXL']},
   {id:'air',back:1,      name:'Conjunto Air',  kind:'Remera + short', color:'Negro',          hex:'#151515', price:2200, was:3300, n:2, g:[1, 3], sizes:['S','M','L','XL','XXL']},
@@ -1101,7 +1101,7 @@ function renderLaunch(){const L=$('#launch');
 function renderPromos(){const mrk=rById('mrk'),air=rById('air'),ber=rById('bermuda'),nPol=P.length+ROPA.filter(isPoloR).length;
   $('#promosT').textContent=xmas()?'Promos de Navidad':'Promos';
   const PR=[
-    {pic:'<img src="img/look/ondas.webp" alt="Polo Ondas" loading="lazy">',tag:promo()?`−${PCT}%`:'POLOS',h:`Todas las polos a ${money(price())}`,p:promo()?`Antes ${money(REG)}. ${nPol} modelos, del S al XXL según el modelo.`:`${nPol} modelos, del S al XXL según el modelo.`,b:'Ver las polos',go:'#coleccion'},
+    {pic:'<img src="img/look/ondas.webp" alt="Polo Ondas" loading="lazy">',tag:promo()?`−${PCT}%`:'POLOS',h:`Todas las polos a ${money(price())}`,p:promo()?`Antes ${money(REG)}, hasta el ${PROMO_END.toLocaleDateString('es-UY',{day:'numeric',month:'long',timeZone:'America/Montevideo'})}. ${nPol} modelos, del S al XXL según el modelo.`:`${nPol} modelos, del S al XXL según el modelo.`,b:'Ver las polos',go:'#coleccion'},
     {pic:'<img class="ct" src="img/jamaica_s.webp" alt="" style="width:62%;left:4%;top:10%;transform:rotate(-8deg)"><img class="ct" src="img/ondas_s.webp" alt="" style="width:60%;right:3%;top:30%;transform:rotate(7deg)">',tag:'2 x '+money(PAIR),h:`2 polos por ${money(PAIR)}`,p:'Con envío gratis a todo el país. Combiná los modelos y talles que quieras.',b:'Armar mi combo',combo:1}];
   if(promo()&&ber)PR.push({pic:'<img class="ct" src="img/ondas_s.webp" alt="" style="width:64%;left:18%;top:3%"><img class="ct" src="img/ropa/bermuda-3d.webp" alt="" style="width:62%;left:19%;bottom:2%">',tag:'POLO + SHORT',h:`Polo + short: $${LOOK_OFF} menos`,p:`Sumá una bermuda, jean o conjunto a tu polo y el envío es gratis. Polo + Bermuda Estrella: <b>${money(price()+ber.price-LOOK_OFF)}</b>.`,b:'Armar mi look',go:'#ropa'});
   if(mrk&&air)PR.push({pic:'<img src="img/ropa/mrk-4.webp" alt="Conjunto MRK" loading="lazy">',tag:'CONJUNTOS',h:`Remera + short desde ${money(Math.min(mrk.price,air.price))}`,p:`MRK ${money(mrk.price)}${mrk.was?` (antes ${money(mrk.was)})`:''} · Air ${money(air.price)}${air.was?` (antes ${money(air.was)})`:''}.${promo()?` Con una polo, $${LOOK_OFF} menos.`:''}`,b:'Ver conjuntos',ropa:ROPA.indexOf(mrk)});
